@@ -13,11 +13,11 @@ public record AnswerLotto(Lotto lotto, int bonusNumber) {
 
     private void validate(Lotto lotto, int bonusNumber) {
         if (bonusNumber < 1 || bonusNumber > 45) {
-            throw new LottoException("[ERROR] 로또 번호는 1 ~ 45여야 합니다.");
+            throw new LottoException("로또 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
 
         if (lotto.contains(bonusNumber)) {
-            throw new LottoException("[ERROR] 보너스 번호가 로또 번호와 겹칩니다.");
+            throw new LottoException("보너스 번호가 로또 번호와 겹칩니다.");
         }
     }
 
