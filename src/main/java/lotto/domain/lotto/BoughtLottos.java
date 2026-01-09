@@ -7,6 +7,17 @@ import lotto.common.LottoException;
 
 public record BoughtLottos(List<Lotto> lottos) {
 
+    public static BoughtLottos from(String input) {
+        validate(input);
+        return BoughtLottos.from(Integer.parseInt(input));
+    }
+
+    private static void validate(String input) {
+        if (!input.matches("^[0-9]+$")) {
+            throw new LottoException("올바르지 않은 형식입니다.");
+        }
+    }
+
     public static BoughtLottos from(int price) {
         validate(price);
 
@@ -36,5 +47,9 @@ public record BoughtLottos(List<Lotto> lottos) {
 
     public int lottoPrice() {
         return lottos.size() * 1000;
+    }
+
+    public int size() {
+        return lottos.size();
     }
 }
