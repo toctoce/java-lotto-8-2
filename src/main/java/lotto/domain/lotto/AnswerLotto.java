@@ -29,11 +29,8 @@ public record AnswerLotto(Lotto lotto, int bonusNumber) {
         intersection.retainAll(compareLottoNumbers);
         int matchCount = intersection.size();
 
-        if (matchCount == 3) {
-            return 5;
-        }
-        if (matchCount == 4) {
-            return 4;
+        if (matchCount == 6) {
+            return 1;
         }
         if (matchCount == 5) {
             if (compareLotto.contains(bonusNumber)) {
@@ -41,8 +38,11 @@ public record AnswerLotto(Lotto lotto, int bonusNumber) {
             }
             return 3;
         }
-        if (matchCount == 6) {
-            return 1;
+        if (matchCount == 4) {
+            return 4;
+        }
+        if (matchCount == 3) {
+            return 5;
         }
         return 0;
     }
