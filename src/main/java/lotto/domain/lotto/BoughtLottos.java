@@ -39,6 +39,9 @@ public record BoughtLottos(List<Lotto> lottos) {
 
         for (Lotto lotto : lottos) {
             int prize = answerLotto.calculatePrize(lotto);
+            if (prize == 0) {
+                continue;
+            }
             int index = prize - 1;
             prizeHistory.set(index, prizeHistory.get(index) + 1);
         }
