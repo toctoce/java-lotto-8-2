@@ -227,3 +227,35 @@ public class Lotto {
 - **Git의 커밋 단위는 앞 단계에서 `docs/README.md`에 정리한 기능 목록 단위**로 추가한다.
     - [커밋 메시지 컨벤션](https://gist.github.com/stephenparish/9941e89d80e2bc58a153) 가이드를 참고해 커밋 메시지를 작성한다.
 - 과제 진행 및 제출 방법은 [프리코스 과제 제출](https://github.com/woowacourse/woowacourse-docs/tree/master/precourse) 문서를 참고한다.
+
+---
+
+## 체크리스트
+
+- [ ] 로또에는 `List<Integer> numbers`만 존재
+- [ ] 잘못된 값 들어오면 다시 입력받기
+
+
+## 구현할 기능
+
+- domain
+  - lotto
+    - Lotto
+      - [ ] 번호 입력 생성자
+      - [ ] 랜덤 생성자
+      - [ ] validate(올바른 수인지)
+      - [ ] 오름차순 정렬
+    - AnswerLotto
+      - [ ] Lotto, 보너스번호
+      - [ ] 다른 로또와 비교해서 등수 계산
+    - Lottos
+      - [ ] 뽑은 로또 번호들
+      - [ ] 총 당첨 내역 출력, 수익률 계산
+- dto
+  - [ ] Lottos -> 당첨내역
+- controller
+  - [ ]  입력 받고 서비스로 넘긴 후 반환 받은 dto 출력
+  - [ ]  에러일 경우 출력 후 다시 입력받기
+- service
+  - [ ]  월, 요일 -> date 생성
+  - [ ]  특정 입력 → 특정 객체 생성
