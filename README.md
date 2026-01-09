@@ -249,7 +249,7 @@ public class Lotto {
             - [x] 다른 로또와 비교해서 등수 계산
         - Lottos
             - [x] 뽑은 로또 번호들
-            - [ ] 총 당첨 내역 출력, 수익률 계산
+            - [x] 총 당첨 내역 출력, 수익률 계산
 - dto
     - [ ] Lottos -> 당첨내역
 - controller
