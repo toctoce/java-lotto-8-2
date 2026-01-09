@@ -1,5 +1,6 @@
 package lotto.domain.lotto;
 
+import java.util.HashSet;
 import lotto.common.LottoException;
 
 public record AnswerLotto(Lotto lotto, int bonusNumber) {
@@ -18,5 +19,31 @@ public record AnswerLotto(Lotto lotto, int bonusNumber) {
         if (lotto.contains(bonusNumber)) {
             throw new LottoException("[ERROR] 보너스 번호가 로또 번호와 겹칩니다.");
         }
+    }
+
+    public int calculatePrize(Lotto compareLotto) {
+        HashSet<Integer> lottoNumbers = new HashSet<>(lotto.getNumbers());
+        HashSet<Integer> compareLottoNumbers = new HashSet<>(compareLotto.getNumbers());
+
+        HashSet<Integer> intersection = new HashSet<>(lottoNumbers);
+        intersection.retainAll(compareLottoNumbers);
+        int matchCount = intersection.size();
+
+        if (matchCount == 3) {
+            return 5;
+        }
+        if (matchCount == 4) {
+            return 4;
+        }
+        if (matchCount == 5) {
+            if (compareLotto.contains(bonusNumber)) {
+                return 2;
+            }
+            return 3;
+        }
+        if (matchCount == 6) {
+            return 1;
+        }
+        return 0;
     }
 }
