@@ -34,7 +34,7 @@ public record BoughtLottos(List<Lotto> lottos) {
         }
     }
 
-    public List<Integer> calculate(AnswerLotto answerLotto) {
+    public List<Integer> countPrize(AnswerLotto answerLotto) {
         List<Integer> prizeHistory = Arrays.asList(new Integer[]{0, 0, 0, 0, 0});
 
         for (Lotto lotto : lottos) {

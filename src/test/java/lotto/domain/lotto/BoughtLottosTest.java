@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 class BoughtLottosTest {
 
     @Test
-    void calculate() {
+    void countPrize() {
 
         List<Lotto> lottos = List.of(Lotto.from("1,2,3,4,5,6"), Lotto.from("3,4,5,6,7,8"));
         BoughtLottos boughtLottos = new BoughtLottos(lottos);
@@ -16,8 +16,8 @@ class BoughtLottosTest {
         AnswerLotto answerLotto2 = new AnswerLotto(Lotto.from("1,2,3,4,5,7"), 6);
         AnswerLotto answerLotto3 = new AnswerLotto(Lotto.from("3,4,5,6,7,45"), 44);
 
-        Assertions.assertThat(boughtLottos.calculate(answerLotto1)).isEqualTo(List.of(1, 0, 0, 1, 0));
-        Assertions.assertThat(boughtLottos.calculate(answerLotto2)).isEqualTo(List.of(0, 1, 0, 1, 0));
-        Assertions.assertThat(boughtLottos.calculate(answerLotto3)).isEqualTo(List.of(0, 0, 1, 1, 0));
+        Assertions.assertThat(boughtLottos.countPrize(answerLotto1)).isEqualTo(List.of(1, 0, 0, 1, 0));
+        Assertions.assertThat(boughtLottos.countPrize(answerLotto2)).isEqualTo(List.of(0, 1, 0, 1, 0));
+        Assertions.assertThat(boughtLottos.countPrize(answerLotto3)).isEqualTo(List.of(0, 0, 1, 1, 0));
     }
 }
